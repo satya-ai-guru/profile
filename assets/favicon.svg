@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Satya Gunampalli Monogram">
+  <rect width="64" height="64" rx="14" fill="#131E29"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#D9822B" stroke-width="1.5" stroke-opacity="0.45"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="600" letter-spacing="1" fill="#FAF8F4">SG</text>
+  <line x1="20" y1="48" x2="44" y2="48" stroke="#D9822B" stroke-width="2" stroke-linecap="round"/>
+</svg>
