@@ -313,11 +313,12 @@ p:last-child {
 
 .nav-link {
   display: inline-block;
-  padding: 8px 12px;
-  font-size: 0.88rem;
+  padding: 8px 10px;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: color var(--t-fast), background-color var(--t-fast);
 }
 
@@ -336,6 +337,7 @@ p:last-child {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .nav-toggle {
@@ -368,7 +370,7 @@ p:last-child {
   gap: 8px;
 }
 
-.mobile-drawer a {
+.mobile-drawer a:not(.btn) {
   padding: 14px 12px;
   font-size: 1.05rem;
   font-weight: 500;
@@ -377,8 +379,14 @@ p:last-child {
 }
 
 .mobile-drawer .btn {
-  margin-top: 16px;
+  margin-top: 12px;
   justify-content: center;
+}
+
+@media (min-width: 1061px) {
+  .mobile-drawer.is-open {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -1625,6 +1633,17 @@ p:last-child {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1060px) {
+  .nav-list,
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid,
   .cap-panel-grid,
@@ -1652,15 +1671,6 @@ p:last-child {
 }
 
 @media (max-width: 860px) {
-  .nav-list,
-  .nav-actions .btn {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: inline-flex;
-  }
-
   .proof-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1693,14 +1703,22 @@ p:last-child {
 /* ==========================================================================
    Print / Dossier Page Styles
    ========================================================================== */
+.dossier-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .dossier-sheet {
   max-width: 900px;
   margin: 36px auto 64px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: clamp(28px, 4.5vw, 52px);
+  padding: clamp(22px, 4.5vw, 52px);
   box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
 }
 
 .dossier-toolbar {
@@ -1721,6 +1739,23 @@ p:last-child {
   padding-bottom: 20px;
   margin-bottom: 24px;
   border-bottom: 2px solid var(--bg-ink);
+}
+
+.dossier-header > div {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .dossier-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .dossier-nav-actions .btn-sm {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
 }
 
 .dossier-section {
