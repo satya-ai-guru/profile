@@ -40,15 +40,73 @@
       link.addEventListener("click", closeMobileDrawer);
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1060 && mobileDrawer.classList.contains("is-open")) {
         closeMobileDrawer();
-        navToggle.focus();
       }
     });
   }
 
-  /* 2. Active Navigation Spy */
+  /* 1b. Accessible Desktop Dropdown Menus (Blogs, White Papers, Webinars) */
+  const dropdownItems = Array.from(document.querySelectorAll(".nav-item[data-dropdown]"));
+
+  function closeAllDropdowns(exceptItem) {
+    dropdownItems.forEach((item) => {
+      if (item !== exceptItem) {
+        item.classList.remove("is-open");
+        const trigger = item.querySelector(".nav-dropdown-trigger");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  dropdownItems.forEach((item) => {
+    const trigger = item.querySelector(".nav-dropdown-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", (event) => {
+      if (trigger.tagName === "BUTTON") {
+        event.preventDefault();
+        const willOpen = !item.classList.contains("is-open");
+        closeAllDropdowns(item);
+        item.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      }
+    });
+
+    item.addEventListener("mouseenter", () => {
+      if (window.innerWidth > 1060) {
+        closeAllDropdowns(item);
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    item.addEventListener("mouseleave", () => {
+      if (window.innerWidth > 1060) {
+        item.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".nav-item[data-dropdown]")) {
+      closeAllDropdowns(null);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeAllDropdowns(null);
+      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+        closeMobileDrawer();
+        if (navToggle) navToggle.focus();
+      }
+    }
+  });
+
+  /* 2. Active Navigation Spy (Home page anchor links) */
   const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
   const trackedSections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
@@ -154,12 +212,57 @@
     });
   }
 
+  /* 5b. Universal Topic / Track Filtering (Webinars, White Papers, Blogs) + URL Hash Support */
+  const topicControls = Array.from(document.querySelectorAll("[data-topic-filter]"));
+  const topicItems = Array.from(document.querySelectorAll("[data-topic-item]"));
+
+  function applyTopicFilter(topicKey) {
+    if (!topicControls.length || !topicItems.length) return;
+    const validKey = topicControls.some((c) => c.getAttribute("data-topic-filter") === topicKey)
+      ? topicKey
+      : "all";
+
+    topicControls.forEach((ctrl) => {
+      const active = ctrl.getAttribute("data-topic-filter") === validKey;
+      ctrl.classList.toggle("is-active", active);
+      ctrl.setAttribute("aria-pressed", String(active));
+    });
+
+    topicItems.forEach((item) => {
+      const cats = (item.getAttribute("data-topic-item") || "").split(/\s+/);
+      item.hidden = validKey !== "all" && !cats.includes(validKey);
+    });
+  }
+
+  if (topicControls.length && topicItems.length) {
+    topicControls.forEach((ctrl) => {
+      ctrl.addEventListener("click", () => {
+        const key = ctrl.getAttribute("data-topic-filter");
+        applyTopicFilter(key);
+        if (key && key !== "all" && history.replaceState) {
+          history.replaceState(null, "", "#" + key);
+        } else if (history.replaceState) {
+          history.replaceState(null, "", window.location.pathname);
+        }
+      });
+    });
+
+    const syncHashFilter = () => {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (hash && topicControls.some((c) => c.getAttribute("data-topic-filter") === hash)) {
+        applyTopicFilter(hash);
+      }
+    };
+    syncHashFilter();
+    window.addEventListener("hashchange", syncHashFilter);
+  }
+
   /* 6. Interactive Executive Engagement Selector */
   const intentData = {
     leadership: {
       label: "Executive & AI Transformation Leadership",
       title: "VP / Head of AI Transformation · Principal AI TPM",
-      desc: "Exploring senior leadership roles focused on enterprise AI strategy, AI-powered SDLC, observability & telemetry transformation, or AI program governance at scale.",
+      desc: "Exploring senior leadership roles focused on enterprise AI strategy, organizational rewiring, AI-powered SDLC, observability & telemetry transformation, and AI program governance at scale.",
       email: "satya.gunampalli@gmail.com",
       subject: "AI Transformation Leadership Opportunity — Satya Gunampalli",
       body: "Hi Satya,\n\nI reviewed your executive profile and would love to discuss an AI Transformation / Technical Program Leadership opportunity with our organization.\n\nRole / Team:\nKey Priorities:\nBest times to connect:\n"
@@ -167,26 +270,26 @@
     advisory: {
       label: "Fractional Advisory via G5InfoTech",
       title: "Fractional Chief AI Advisor (8–10 hrs/week)",
-      desc: "Partner with me through G5InfoTech for a 90-day AI strategy roadmap, CTO/CIO sounding board, RAG & MCP agent architecture review, or GenAI Center of Excellence setup.",
+      desc: "Partner with me through G5InfoTech for a 90-day AI org rewiring roadmap, CTO/CIO sounding board, RAG & MCP agent architecture review, or GenAI Center of Excellence setup.",
       email: "Satya@G5InfoTech.com",
       subject: "30-Min AI Transformation Discovery Call — G5InfoTech",
       body: "Hi Satya,\n\nI'd like to schedule a 30-minute discovery briefing regarding fractional AI advisory / GenAI transformation for our organization.\n\nCompany & Industry:\nTop AI Goals for the next 90 days:\nPreferred dates/times (CST):\n"
     },
     mentorship: {
       label: "Mentorship & Career Acceleration",
-      title: "TPM Transition · AI Engineering · Youth Mentorship",
+      title: "TPM Transition · AI-Native Builder · Youth Mentorship",
       desc: "Whether you are an engineer or architect transitioning into Elite TPM or Spec-Driven AI Development, or a student/educator seeking AI literacy mentorship, let's connect.",
       email: "Satya@sunrise-foundation.org",
       subject: "Mentorship & Learning Inquiry — Satya Gunampalli",
       body: "Hi Satya,\n\nI'm reaching out regarding mentorship / joining your learning programs (TPM Transition, Spec-Driven AI Development, or Sunrise Foundation).\n\nMy current background:\nWhat I'm hoping to learn or build:\n"
     },
     speaking: {
-      label: "Speaking, Webinars & Sunrise Foundation",
-      title: "Executive Keynotes · Custom Webinars · Foundation Partnerships",
-      desc: "Invite me to lead an executive workshop, custom GenAI webinar for leadership/educators/students, or collaborate on Sunrise Foundation's inclusive AI education mission.",
+      label: "Webinars, Speaking & Sunrise Foundation",
+      title: "Executive Briefings · 4 Signature Webinars · School Workshops",
+      desc: "Invite me to deliver any of the 4 signature webinars (45 min + 15 min Q&A) for your C-suite, engineering org, university, or school community—or collaborate on Sunrise Foundation's mission.",
       email: "Satya@sunrise-foundation.org",
-      subject: "Speaking / Webinar / Sunrise Foundation Collaboration",
-      body: "Hi Satya,\n\nWe'd love to explore a speaking engagement, custom webinar, or partnership with Sunrise Foundation.\n\nAudience & Organization:\nTopic / Focus Area:\nTarget timeframe:\n"
+      subject: "Webinar / Speaking / Sunrise Foundation Inquiry",
+      body: "Hi Satya,\n\nWe'd love to explore hosting one of your webinars or collaborating with Sunrise Foundation.\n\nAudience & Organization:\nWebinar / Topic of Interest:\nTarget timeframe:\n"
     }
   };
 
@@ -252,7 +355,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
