@@ -165,12 +165,12 @@
       body: "Hi Satya,\n\nI read your books and executive papers on enterprise agentic AI and observability, and would welcome a peer conversation.\n\nRole & Organization:\nTopics to discuss:\n"
     },
     media: {
-      label: "Publications, Books & Interviews",
-      title: "Executive Podcasts, Panels & Book Inquiries",
-      desc: "Reach out regarding interviews, panel discussions, or inquiries about Enterprise Agentic AI Architecture, The AI-Native Enterprise, Engineering Intelligence, or companion works.",
+      label: "Interactive Books & Executive Media",
+      title: "Executive Podcasts, Panels & Open-Source Book Inquiries",
+      desc: "Reach out regarding interviews, panel discussions, or inquiries about Enterprise Agentic AI Architecture, The AI-Native Enterprise, Engineering Intelligence, or companion interactive open-source books.",
       email: "Satya@G5InfoTech.com",
-      subject: "Book / Publication / Media Inquiry — Satya Gunampalli",
-      body: "Hi Satya,\n\nI am reaching out regarding your published books / an executive interview opportunity.\n\nPublication / Podcast:\nFocus Topic:\nProposed Timeline:\n"
+      subject: "Interactive Book / Media Inquiry — Satya Gunampalli",
+      body: "Hi Satya,\n\nI am reaching out regarding your interactive open-source books / an executive interview opportunity.\n\nPublication / Podcast:\nFocus Topic:\nProposed Timeline:\n"
     }
   };
 
