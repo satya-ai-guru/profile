@@ -523,16 +523,25 @@ p:last-child {
 
 .proof-value {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 2.2vw, 2.05rem);
+  font-size: clamp(1.45rem, 2vw, 1.95rem);
   font-weight: 500;
   color: var(--text-primary);
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.proof-kpi-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  margin-top: 2px;
 }
 
 .proof-label {
-  font-size: 0.79rem;
-  line-height: 1.4;
+  font-size: 0.77rem;
+  line-height: 1.42;
   color: var(--text-muted);
 }
 
