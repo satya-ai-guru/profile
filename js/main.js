@@ -92,9 +92,10 @@
     });
   }
 
-  /* 3. Topic Filtering (Speaking, White Papers, Blogs) with Hash Sync & Scroll */
+  /* 3. Topic Filtering (Speaking, White Papers, Blogs) with Hash Sync, Tag Pills & Scroll */
   const filterBtns = Array.from(document.querySelectorAll("[data-topic-filter]"));
   const filterItems = Array.from(document.querySelectorAll("[data-topic-item]"));
+  const filterCountEl = document.getElementById("filter-count");
 
   function applyFilter(key, shouldScroll) {
     if (!filterBtns.length || !filterItems.length) return;
@@ -106,10 +107,22 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
+    let visibleCount = 0;
     filterItems.forEach((item) => {
       const cats = (item.getAttribute("data-topic-item") || "").split(/\s+/);
-      item.hidden = valid !== "all" && !cats.includes(valid);
+      const match = valid === "all" || cats.includes(valid);
+      item.hidden = !match;
+      if (match) visibleCount += 1;
     });
+
+    if (filterCountEl) {
+      const activeBtn = filterBtns.find((b) => b.getAttribute("data-topic-filter") === valid);
+      const label = activeBtn ? activeBtn.textContent.replace(/\s*\(\d+\)\s*$/, "") : "All";
+      filterCountEl.textContent =
+        valid === "all"
+          ? `Showing all ${visibleCount} executive posts`
+          : `Showing ${visibleCount} ${visibleCount === 1 ? "post" : "posts"} tagged "${label}"`;
+    }
 
     if (shouldScroll) {
       const container = document.getElementById("filter-results");
@@ -118,13 +131,22 @@
   }
 
   if (filterBtns.length && filterItems.length) {
+    const activateTopic = (key, shouldScroll) => {
+      applyFilter(key, shouldScroll);
+      if (history.replaceState) {
+        history.replaceState(null, "", key === "all" ? window.location.pathname : "#" + key);
+      }
+    };
+
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-topic-filter");
-        applyFilter(key, false);
-        if (history.replaceState) {
-          history.replaceState(null, "", key === "all" ? window.location.pathname : "#" + key);
-        }
+        activateTopic(btn.getAttribute("data-topic-filter"), false);
+      });
+    });
+
+    document.querySelectorAll("[data-tag-jump]").forEach((tagBtn) => {
+      tagBtn.addEventListener("click", () => {
+        activateTopic(tagBtn.getAttribute("data-tag-jump"), true);
       });
     });
 
@@ -132,10 +154,65 @@
       const hash = (window.location.hash || "").replace(/^#/, "");
       if (hash && filterBtns.some((b) => b.getAttribute("data-topic-filter") === hash)) {
         applyFilter(hash, true);
+      } else {
+        applyFilter("all", false);
       }
     };
     syncHash();
     window.addEventListener("hashchange", syncHash);
+  }
+
+  /* 3b. Blog Reading Progress Bar & Quick Copy Actions */
+  const progressEl = document.getElementById("read-progress");
+  if (progressEl) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressEl.style.width = pct.toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const copyArticleBtn = document.getElementById("copy-article-link");
+  if (copyArticleBtn) {
+    copyArticleBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyArticleBtn.textContent = "Link Copied";
+        setTimeout(() => {
+          copyArticleBtn.textContent = "Copy Article Link";
+        }, 2400);
+      } catch (_err) {
+        copyArticleBtn.textContent = "Copy URL from Address Bar";
+      }
+    });
+  }
+
+  const copyDiscussBtn = document.getElementById("copy-exec-discuss");
+  const discussFeedback = document.getElementById("exec-discuss-feedback");
+  if (copyDiscussBtn) {
+    copyDiscussBtn.addEventListener("click", async () => {
+      const msg =
+        "To: Satya@G5InfoTech.com\n" +
+        "Subject: C-Suite Discussion — The DNA of the Next-Generation Firm\n\n" +
+        "Hi Satya,\n\n" +
+        "I read your article \"The DNA of the Next-Generation Firm: Building Organizations That Compound Intelligence\" and would like to connect to explore how these ideas apply to our executive leadership team.\n\n" +
+        "Organization & Role:\n" +
+        "Key Transformation Topics to Explore:\n" +
+        "Suggested Times for a Conversation:\n";
+      try {
+        await navigator.clipboard.writeText(msg);
+        if (discussFeedback) {
+          discussFeedback.textContent = "Copied executive intro note & email address (Satya@G5InfoTech.com) to clipboard.";
+        }
+      } catch (_err) {
+        if (discussFeedback) {
+          discussFeedback.textContent = "Direct Email: Satya@G5InfoTech.com";
+        }
+      }
+    });
   }
 
   /* 4. Discreet Executive Contact & Copy-to-Clipboard Selector */

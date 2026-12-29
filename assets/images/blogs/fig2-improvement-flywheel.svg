@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-labelledby="f2-title f2-desc">
+  <title id="f2-title">The Organizational Improvement Flywheel</title>
+  <desc id="f2-desc">A 6-stage continuous closed-loop flywheel: 1. Identify opportunities, 2. Define intent and outcomes, 3. Deploy humans and agents, 4. Experiment and execute, 5. Evaluate real outcomes, 6. Learn and improve.</desc>
+  <defs>
+    <filter id="shadow2" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0B1622" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1F6E6E"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#C2691A"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="460" rx="14" fill="#FAF8F4"/>
+  <rect x="1" y="1" width="918" height="458" rx="13" fill="none" stroke="#E5DFD3" stroke-width="1.5"/>
+
+  <!-- Curved clockwise arrows -->
+  <g fill="none" stroke-width="2.4">
+    <!-- 1 -> 2 -->
+    <path d="M 594 68 Q 675 74 714 114" stroke="#1F6E6E" marker-end="url(#arrowTeal)"/>
+    <!-- 2 -> 3 -->
+    <path d="M 786 202 Q 796 232 786 264" stroke="#1F6E6E" marker-end="url(#arrowTeal)"/>
+    <!-- 3 -> 4 -->
+    <path d="M 714 352 Q 675 390 598 396" stroke="#1F6E6E" marker-end="url(#arrowTeal)"/>
+    <!-- 4 -> 5 -->
+    <path d="M 326 396 Q 245 390 206 352" stroke="#C2691A" marker-end="url(#arrowAmber)"/>
+    <!-- 5 -> 6 -->
+    <path d="M 134 264 Q 124 232 134 202" stroke="#C2691A" marker-end="url(#arrowAmber)"/>
+    <!-- 6 -> 1 -->
+    <path d="M 206 114 Q 245 74 322 68" stroke="#C2691A" marker-end="url(#arrowAmber)"/>
+  </g>
+
+  <!-- Center Badge -->
+  <g filter="url(#shadow2)">
+    <rect x="315" y="176" width="290" height="108" rx="14" fill="#0D1D2E"/>
+    <rect x="321" y="182" width="278" height="96" rx="10" fill="none" stroke="#1F6E6E" stroke-opacity="0.55" stroke-width="1.2"/>
+  </g>
+  <text x="460" y="212" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.5" fill="#7AD3D3">CONTINUOUS ITERATION</text>
+  <text x="460" y="239" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="21" font-weight="600" fill="#FAF8F4">Organizational</text>
+  <text x="460" y="264" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="21" font-weight="600" fill="#E39B4B">Improvement Flywheel</text>
+
+  <!-- Stage 1 -->
+  <g filter="url(#shadow2)">
+    <rect x="330" y="28" width="260" height="78" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="460" y="51" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E6E">STEP 01 · SIGNAL</text>
+  <text x="460" y="72" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Identify Opportunities</text>
+  <text x="460" y="91" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Agents surface customer &amp; ops friction</text>
+
+  <!-- Stage 2 -->
+  <g filter="url(#shadow2)">
+    <rect x="646" y="118" width="244" height="80" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="768" y="141" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E6E">STEP 02 · DIRECTION</text>
+  <text x="768" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Define Intent &amp; Outcomes</text>
+  <text x="768" y="181" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Leaders set KPIs, scope &amp; guardrails</text>
+
+  <!-- Stage 3 -->
+  <g filter="url(#shadow2)">
+    <rect x="646" y="268" width="244" height="80" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="768" y="291" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E6E">STEP 03 · ORCHESTRATION</text>
+  <text x="768" y="312" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Deploy Humans &amp; Agents</text>
+  <text x="768" y="331" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Research, design, build &amp; eval pods</text>
+
+  <!-- Stage 4 -->
+  <g filter="url(#shadow2)">
+    <rect x="330" y="356" width="260" height="78" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="460" y="379" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#B45309">STEP 04 · EXECUTION</text>
+  <text x="460" y="400" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Experiment &amp; Execute</text>
+  <text x="460" y="419" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Parallel prototypes tested with evidence</text>
+
+  <!-- Stage 5 -->
+  <g filter="url(#shadow2)">
+    <rect x="30" y="268" width="244" height="80" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="152" y="291" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#B45309">STEP 05 · VERIFICATION</text>
+  <text x="152" y="312" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Evaluate Real Outcomes</text>
+  <text x="152" y="331" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Humans authorize &amp; monitor telemetry</text>
+
+  <!-- Stage 6 -->
+  <g filter="url(#shadow2)">
+    <rect x="30" y="118" width="244" height="80" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+  </g>
+  <text x="152" y="141" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#B45309">STEP 06 · COMPOUNDING</text>
+  <text x="152" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0E1B2A">Learn &amp; Improve</text>
+  <text x="152" y="181" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#52606D">Upgrade context, agents &amp; playbooks</text>
+</svg>
