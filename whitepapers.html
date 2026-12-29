@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>White Papers &amp; Executive Advisories — Satya Gunampalli</title>
-  <meta name="description" content="Executive white papers, architectural blueprints, and research advisories by Satya Gunampalli across Enterprise AI Rewiring, Spec-Driven SDLC &amp; AI Agents, Program Intelligence &amp; SRE, and Responsible AI Governance.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>White Papers &amp; Reference Architectures — Satya Gunampalli</title>
+  <meta name="description" content="Full, immediately readable executive white papers by Satya Gunampalli on Agentic AI Reliability, Engineering Intelligence &amp; FinOps Economics, Minimal-Process AI-Native TPM, and Three-Layer Enterprise AI Adoption.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,107 +16,27 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Unified Sticky Header -->
   <header class="site-header" id="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="Satya Gunampalli Home">
-        <span class="brand-mark" aria-hidden="true">SG</span>
+        <img src="assets/favicon.png" alt="" class="brand-avatar" width="38" height="38" aria-hidden="true">
         <span class="brand-text">
           <span class="brand-name">Satya Gunampalli</span>
           <span class="brand-role">AI Transformation Leader</span>
         </span>
       </a>
-
       <nav aria-label="Primary navigation">
         <ul class="nav-list">
-          <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#capabilities">Capabilities</a></li>
-
-          <li class="nav-item" data-dropdown>
-            <a class="nav-dropdown-trigger" href="webinars.html" aria-haspopup="true" aria-expanded="false">
-              Webinars
-              <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-            </a>
-            <div class="nav-dropdown" role="menu">
-              <div class="dropdown-head"><span>4 Signature Sessions</span><a href="webinars.html">View All &rarr;</a></div>
-              <a class="dropdown-link" href="webinars.html#c-suite" role="menuitem">
-                <strong>01. C-Suite: Rewiring the Org</strong>
-                <span>AI transformation &amp; 90-day execution for executives</span>
-              </a>
-              <a class="dropdown-link" href="webinars.html#students-job-seekers" role="menuitem">
-                <strong>02. Students &amp; Job Seekers</strong>
-                <span>Becoming AI-native, AI champions &amp; working with agents</span>
-              </a>
-              <a class="dropdown-link" href="webinars.html#parents-teachers" role="menuitem">
-                <strong>03. Parents &amp; Teachers</strong>
-                <span>Orchestrating lifelong learning &amp; high-agency skills</span>
-              </a>
-              <a class="dropdown-link" href="webinars.html#genai-foundations" role="menuitem">
-                <strong>04. Digital Transformation with GenAI</strong>
-                <span>LLMs, RAG, agents, ethics &amp; where AI is heading</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="nav-item" data-dropdown>
-            <a class="nav-dropdown-trigger is-active" href="whitepapers.html" aria-haspopup="true" aria-expanded="false">
-              White Papers
-              <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-            </a>
-            <div class="nav-dropdown" role="menu">
-              <div class="dropdown-head"><span>Research Tracks</span><a href="whitepapers.html">All Papers &rarr;</a></div>
-              <a class="dropdown-link" href="whitepapers.html#org-rewiring" role="menuitem">
-                <strong>Enterprise AI &amp; Org Rewiring</strong>
-                <span>L1&rarr;L2&rarr;L3 maturity &amp; escaping pilot purgatory</span>
-              </a>
-              <a class="dropdown-link" href="whitepapers.html#ai-sdlc" role="menuitem">
-                <strong>AI-Powered SDLC &amp; Agents</strong>
-                <span>Spec-Driven Development, RAG, MCP &amp; A2A blueprints</span>
-              </a>
-              <a class="dropdown-link" href="whitepapers.html#program-sre" role="menuitem">
-                <strong>Program Intelligence &amp; SRE</strong>
-                <span>AI-enabled TPM, OpenTelemetry &amp; AIOps reliability</span>
-              </a>
-              <a class="dropdown-link" href="whitepapers.html#governance-education" role="menuitem">
-                <strong>Governance, Ethics &amp; Education</strong>
-                <span>Responsible AI guardrails &amp; AI-native learning systems</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="nav-item" data-dropdown>
-            <a class="nav-dropdown-trigger" href="blogs.html" aria-haspopup="true" aria-expanded="false">
-              Blogs
-              <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
-            </a>
-            <div class="nav-dropdown" role="menu">
-              <div class="dropdown-head"><span>Essay Sub-Topics</span><a href="blogs.html">All Blogs &rarr;</a></div>
-              <a class="dropdown-link" href="blogs.html#ai-rewiring" role="menuitem">
-                <strong>AI Transformation &amp; Rewiring</strong>
-                <span>Flywheels, operating models &amp; Voice-to-AI execution</span>
-              </a>
-              <a class="dropdown-link" href="blogs.html#ai-futures" role="menuitem">
-                <strong>AI Capabilities &amp; Agentic Futures</strong>
-                <span>Where models are going &amp; how context wins</span>
-              </a>
-              <a class="dropdown-link" href="blogs.html#mindset-ideation" role="menuitem">
-                <strong>Mindset &amp; Out-of-the-Box Thinking</strong>
-                <span>Morning ideation, inner alignment &amp; first principles</span>
-              </a>
-              <a class="dropdown-link" href="blogs.html#human-agency" role="menuitem">
-                <strong>Human Connection &amp; High Agency</strong>
-                <span>Education, mentorship &amp; dialogue as idea flow</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="nav-item"><a class="nav-link" href="index.html#mentorship">Mentorship</a></li>
+          <li><a class="nav-link" href="index.html">Profile</a></li>
+          <li><a class="nav-link" href="speaking.html">Speaking</a></li>
+          <li><a class="nav-link" href="books.html">Books</a></li>
+          <li><a class="nav-link" href="whitepapers.html" aria-current="page">White Papers</a></li>
+          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
         </ul>
       </nav>
-
       <div class="nav-actions">
-        <a href="dossier.html" class="btn btn-secondary btn-sm">Dossier</a>
-        <a href="index.html#connect" class="btn btn-primary btn-sm">Let&rsquo;s Talk</a>
+        <a href="dossier.html" class="btn btn-secondary btn-sm">Executive Dossier</a>
+        <a href="index.html#connect" class="btn btn-primary btn-sm">Connect</a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -126,300 +48,182 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="index.html">Profile Home</a>
-    <a href="index.html#capabilities">Deep-Dive AI Capabilities</a>
-    <div class="mobile-group">
-      <a class="mobile-group-title" href="webinars.html">Webinars (All 4)</a>
-      <div class="mobile-sublinks">
-        <a href="webinars.html#c-suite">01. C-Suite: Rewiring the Org</a>
-        <a href="webinars.html#students-job-seekers">02. Students &amp; Job Seekers</a>
-        <a href="webinars.html#parents-teachers">03. Parents &amp; Teachers</a>
-        <a href="webinars.html#genai-foundations">04. Digital Transformation with GenAI</a>
-      </div>
-    </div>
-    <div class="mobile-group">
-      <a class="mobile-group-title" href="whitepapers.html">White Papers</a>
-      <div class="mobile-sublinks">
-        <a href="whitepapers.html#org-rewiring">Enterprise AI &amp; Org Rewiring</a>
-        <a href="whitepapers.html#ai-sdlc">AI-Powered SDLC &amp; Agents</a>
-        <a href="whitepapers.html#program-sre">Program Intelligence &amp; SRE</a>
-        <a href="whitepapers.html#governance-education">Governance, Ethics &amp; Education</a>
-      </div>
-    </div>
-    <div class="mobile-group">
-      <a class="mobile-group-title" href="blogs.html">Blogs</a>
-      <div class="mobile-sublinks">
-        <a href="blogs.html#ai-rewiring">AI Transformation &amp; Rewiring</a>
-        <a href="blogs.html#ai-futures">AI Capabilities &amp; Agentic Futures</a>
-        <a href="blogs.html#mindset-ideation">Mindset &amp; Out-of-the-Box Thinking</a>
-        <a href="blogs.html#human-agency">Human Connection &amp; High Agency</a>
-      </div>
-    </div>
-    <a href="index.html#mentorship">Mentorship &amp; Programs</a>
+    <a href="index.html">Profile</a>
+    <a href="speaking.html">Speaking Engagements</a>
+    <a href="books.html">Books</a>
+    <a href="whitepapers.html">White Papers</a>
+    <a href="blogs.html">Blogs</a>
     <a href="dossier.html" class="btn btn-secondary">Printable Executive Dossier</a>
-    <a href="index.html#connect" class="btn btn-primary">Schedule a Conversation</a>
+    <a href="index.html#connect" class="btn btn-primary">Connect</a>
   </div>
 
   <main id="main-content">
-    <!-- Hero -->
     <section class="subpage-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Profile</a> / <span>White Papers</span>
-        </nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Profile</a> / <span>White Papers</span></nav>
         <div class="subpage-hero-inner">
-          <span class="eyebrow">Executive Research &amp; Architecture Advisories</span>
-          <h1>White Papers, Playbooks &amp; Technical Blueprints</h1>
+          <span class="eyebrow">Open Executive Research &amp; Reference Architectures</span>
+          <h1>White Papers on Reliable Agentic AI &amp; Enterprise Execution</h1>
           <p class="lead">
-            Deep-dive research papers, operating frameworks, and reference architectures organized across four core domains — designed for CEOs, CTOs, architects, program executives, and education leaders building durable AI capability.
+            Directly readable executive papers—no email gates or placeholder decks—synthesizing production architecture, engineering economics, observability modernization, and organizational change.
           </p>
-          <div class="subpage-hero-stats">
-            <span><strong>4</strong> Core Research Sub-Topics</span>
-            <span><strong>8</strong> Executive Advisories &amp; Monographs</span>
-            <span><strong>Vendor-Agnostic</strong> &amp; Production-Grounded</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sub-Topic Explorer & White Papers Grid -->
     <section class="section">
       <div class="container">
-        <div class="section-header section-header--split" style="margin-bottom:24px;">
+        <div class="section-header section-header--split">
           <div>
-            <span class="eyebrow">Browse by Sub-Topic</span>
-            <h2>Research Tracks</h2>
+            <span class="eyebrow">Four Core Papers</span>
+            <h2>Read Complete Executive Briefs</h2>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter white papers">
-            <button class="filter-btn is-active" type="button" data-topic-filter="all" aria-pressed="true" id="wp-filter-all">All Topics (8)</button>
-            <button class="filter-btn" type="button" data-topic-filter="org-rewiring" aria-pressed="false" id="wp-filter-org">Org Rewiring</button>
-            <button class="filter-btn" type="button" data-topic-filter="ai-sdlc" aria-pressed="false" id="wp-filter-sdlc">AI SDLC &amp; Agents</button>
-            <button class="filter-btn" type="button" data-topic-filter="program-sre" aria-pressed="false" id="wp-filter-sre">Program &amp; SRE</button>
-            <button class="filter-btn" type="button" data-topic-filter="governance-education" aria-pressed="false" id="wp-filter-gov">Governance &amp; Ed</button>
+          <div class="filter-bar" role="group" aria-label="Filter white papers by domain">
+            <button class="filter-btn is-active" type="button" data-topic-filter="all" aria-pressed="true">All Papers (4)</button>
+            <button class="filter-btn" type="button" data-topic-filter="agentic-sre" aria-pressed="false">Agentic Reliability</button>
+            <button class="filter-btn" type="button" data-topic-filter="economics" aria-pressed="false">Engineering Economics</button>
+            <button class="filter-btn" type="button" data-topic-filter="program-intel" aria-pressed="false">AI-Native TPM</button>
+            <button class="filter-btn" type="button" data-topic-filter="adoption" aria-pressed="false">Enterprise Adoption</button>
           </div>
         </div>
 
-        <!-- 4 Sub-Topic Cards (Clickable Filters) -->
-        <div class="topic-roadmap-grid" aria-label="White paper sub-topics">
-          <button type="button" class="topic-pill-card" data-topic-filter="org-rewiring" aria-pressed="false">
-            <span>Sub-Topic 01</span>
-            <strong>Enterprise AI &amp; Org Rewiring</strong>
-            <small>L1&rarr;L2&rarr;L3 maturity, 90-day sprints, and P&amp;L-grounded value mapping.</small>
-          </button>
-          <button type="button" class="topic-pill-card" data-topic-filter="ai-sdlc" aria-pressed="false">
-            <span>Sub-Topic 02</span>
-            <strong>AI-Powered SDLC &amp; Agents</strong>
-            <small>Spec-Driven Development, RAG pipelines, MCP &amp; A2A multi-agent patterns.</small>
-          </button>
-          <button type="button" class="topic-pill-card" data-topic-filter="program-sre" aria-pressed="false">
-            <span>Sub-Topic 03</span>
-            <strong>Program Intelligence &amp; SRE</strong>
-            <small>AI-enabled TPM, live RAID signals, OpenTelemetry &amp; AIOps self-healing.</small>
-          </button>
-          <button type="button" class="topic-pill-card" data-topic-filter="governance-education" aria-pressed="false">
-            <span>Sub-Topic 04</span>
-            <strong>Governance, Ethics &amp; Education</strong>
-            <small>Responsible AI risk tiers, CoE charters, and AI-native learning systems.</small>
-          </button>
-        </div>
-
-        <div class="papers-grid" id="whitepapers-grid">
-          <!-- Sub-Topic 01: Org Rewiring -->
-          <article class="paper-card" data-topic-item="org-rewiring">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-01 &middot; Enterprise AI &amp; Org Rewiring</span>
-                <span class="doc-status">Published Playbook</span>
-              </div>
-              <h3>The AI Transformation Playbook: Rewiring From L1 Seats to L3 Agents</h3>
-              <p>
-                A comprehensive executive guide to dismantling legacy bottlenecks and progressing organizations intentionally across Individual Fluency (L1), Team Workflow Redesign (L2), and Governed Autonomous Enterprise Platforms (L3).
-              </p>
-              <ul class="paper-highlights">
-                <li>10-dimension Enterprise AI Rewiring Maturity Scorecard (50-point diagnostic)</li>
-                <li>Vendor-agnostic Buy / Configure / Build architecture decision matrix</li>
-                <li>Executive operating cadence connecting strategy directly to cycle-time ROI</li>
-              </ul>
+        <div class="article-stack" id="filter-results">
+          <!-- White Paper 1 -->
+          <article class="article-card" id="agentic-sre" data-topic-item="agentic-sre">
+            <div class="article-meta">
+              <span class="article-tag">White Paper 01 &middot; Agentic Reliability &amp; Observability</span>
+              <span class="article-readtime">8 Min Executive Brief</span>
             </div>
-            <div class="doc-card-footer">
-              <span>Audience: CEOs, CTOs, CIOs, Transformation VPs</span>
-              <a class="pub-link" href="https://satya-ai-guru.github.io/ai-transformation/" target="_blank" rel="noopener noreferrer">Read Full Playbook &nearr;</a>
+            <h2>Why Production AI Agents Fail Without SRE Rigor, OpenTelemetry &amp; Deterministic Guardrails</h2>
+            <p class="article-summary">
+              Enterprise teams routinely graduate LLM prototypes into production using prompt tuning alone, only to discover compounding tool errors, silent accuracy drift, and runaway inference spend. Reliable agentic AI requires treating stochastic models as distributed production components governed by telemetry, error budgets, and zero-trust controls.
+            </p>
+            <details class="article-reader" open>
+              <summary>Toggle Full White Paper</summary>
+              <div class="article-body">
+                <h3>1. The Reliability Gap in Enterprise Agent Deployments</h3>
+                <p>
+                  A single-step prompt that succeeds 92% of the time appears impressive in a conference demo. Chain five autonomous tool calls together without deterministic verification, and end-to-end reliability drops to 65.9%. In regulated banking, aviation, or healthcare operations, a 34% silent failure rate is unacceptable. Most organizations try to solve this failure mode by switching foundation models when the actual root cause is architectural: missing operational context, unverified tool contracts, and absent observability.
+                </p>
+                <h3>2. Unified Telemetry as the Operational Context Layer</h3>
+                <p>
+                  High-precision AI-assisted Root Cause Analysis (RCA) cannot operate on fragmented proprietary APM silos. Migrating repositories to portable <strong>OpenTelemetry</strong> standards backed by an open-table-format data foundation (<strong>Apache Iceberg</strong>) solves two executive problems simultaneously: it supports commercial observability vendor consolidation while supplying correlated traces, logs, metrics, and service dependency graphs that diagnostic agents can query deterministically.
+                </p>
+                <h3>3. Applying SRE Error Budgets &amp; Zero-Trust Controls to Agents</h3>
+                <p>
+                  Production agents must ship with explicit Service Level Indicators (SLIs): time-to-first-token (TTFT), p95 end-to-end task latency, golden-dataset faithfulness pass rate, tool-invocation error rate, and FinOps cost per verified outcome. Security cannot be bolted on at the prompt layer; it belongs in the platform layer through least-privilege identity-scoped MCP tool access, mandatory human-in-the-loop (HITL) approval gates for high-impact write actions, immutable execution audit trails, and chaos testing that validates graceful degradation when downstream APIs or model endpoints fail.
+                </p>
+                <h3>4. Deterministic Verification Gates Over Stochastic Hope</h3>
+                <p>
+                  LLMs are inherently probabilistic; production reliability must be deterministic. Every agentic workflow—whether generating code or proposing remediation—must pass automated verification gates (schema validation, policy-as-code checks, regression tests, and bounded blast-radius circuit breakers) before touching customer-facing systems.
+                </p>
+              </div>
+            </details>
+            <div class="article-footer">
+              <span>Deep Dive Architecture: <a href="https://satya-ai-guru.github.io/enterprise-agentic-ai-architecture/" target="_blank" rel="noopener noreferrer"><em>Enterprise Agentic AI Architecture</em> &nearr;</a></span>
+              <a href="speaking.html#reliability">Related Executive Keynote &rarr;</a>
             </div>
           </article>
 
-          <article class="paper-card" data-topic-item="org-rewiring">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-02 &middot; Enterprise AI &amp; Org Rewiring</span>
-                <span class="doc-status">Executive Brief</span>
-              </div>
-              <h3>Escaping Pilot Purgatory: The 90-Day Enterprise AI Sprint Blueprint</h3>
-              <p>
-                Why most corporate GenAI pilots stall before production — and how mid-sized and Fortune 500 teams achieve measurable business outcomes in one quarter without waiting two years for &ldquo;perfect&rdquo; data.
-              </p>
-              <ul class="paper-highlights">
-                <li>Top-3 Use-Case Prioritization Matrix anchored to CFO-grade metrics</li>
-                <li>Days 1&ndash;30 Alignment, Days 31&ndash;60 Instrumented Pilots, Days 61&ndash;90 CoE Scale</li>
-                <li>Activating internal AI Champions without consulting dependency</li>
-              </ul>
+          <!-- White Paper 2 -->
+          <article class="article-card" id="economics" data-topic-item="economics">
+            <div class="article-meta">
+              <span class="article-tag">White Paper 02 &middot; Developer Productivity &amp; FinOps</span>
+              <span class="article-readtime">7 Min Executive Brief</span>
             </div>
-            <div class="doc-card-footer">
-              <span>Audience: C-Suite, CFOs, Mid-Market Leaders</span>
-              <a class="pub-link" href="mailto:Satya@G5InfoTech.com?subject=Request%20White%20Paper%20WP-02%20%E2%80%94%2090-Day%20AI%20Sprint">Request Executive Copy &rarr;</a>
+            <h2>Beyond License Counts: Measuring Real Engineering Economics in AI-Assisted Delivery</h2>
+            <p class="article-summary">
+              Measuring AI transformation by assistant seat activations rewards &ldquo;adoption theater.&rdquo; CTOs and CFOs need a balanced engineering scorecard that pairs velocity with software durability, defect escape rate, and net economic return against model spend.
+            </p>
+            <details class="article-reader">
+              <summary>Read Full White Paper</summary>
+              <div class="article-body">
+                <h3>1. Why Faster Code Generation Often Stalls Delivery</h3>
+                <p>
+                  Coding typically accounts for less than a third of an enterprise engineer&rsquo;s week. When AI assistants double pull-request volume without accompanying improvements in internal developer platforms, test automation, or review discipline, bottlenecks simply shift downstream into overwhelmed senior reviewers, flaky CI pipelines, and rising production change-failure rates.
+                </p>
+                <h3>2. Four Non-Negotiable Executive Metrics</h3>
+                <p>
+                  To separate genuine productivity from churn, pair throughput metrics with quality and economic controls: (a) <strong>Hours Recovered on Verified Tasks</strong> validated against real cycle-time compression; (b) <strong>AI Code Survival Rate</strong> measuring what percentage of AI-assisted code remains intact in production after 30&ndash;90 days rather than being rewritten; (c) <strong>Defect Escape &amp; Revert Rate</strong> ensuring speed never silently degrades stability; and (d) <strong>FinOps Cost per Verified Outcome</strong> comparing token/platform spend and model routing tiers against realized labor and reliability gains.
+                </p>
+                <h3>3. Paved Paths Unlock Compounding Gains</h3>
+                <p>
+                  AI coding tools deliver their highest return inside organizations that invest first in self-service paved paths—Backstage developer portals, standardized Terraform/Kubernetes templates, automated security scanning, and spec-driven engineering contracts. Removing ambient platform friction multiplies the leverage of every engineer and every agent.
+                </p>
+              </div>
+            </details>
+            <div class="article-footer">
+              <span>Interactive Diagnostic Suite: <a href="https://satya-ai-guru.github.io/engineering-intelligence/" target="_blank" rel="noopener noreferrer"><em>Engineering Intelligence</em> &nearr;</a> &middot; <a href="https://satya-ai-guru.github.io/ai-native-sdlc-hub/" target="_blank" rel="noopener noreferrer">AI-Native SDLC Hub &nearr;</a></span>
+              <a href="speaking.html#economics">Related Executive Keynote &rarr;</a>
             </div>
           </article>
 
-          <!-- Sub-Topic 02: AI-Powered SDLC & Agents -->
-          <article class="paper-card" data-topic-item="ai-sdlc">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">G5IT-ADV-2026-047 &middot; AI-Powered SDLC</span>
-                <span class="doc-status">Published Advisory</span>
-              </div>
-              <h3>Spec-Driven Development (SDD) with AI: Reimagining Enterprise Engineering</h3>
-              <p>
-                Unstructured &ldquo;vibe coding&rdquo; creates fragile enterprise tech debt. This advisory introduces a disciplined Spec-Driven SDLC framework pairing crisp architectural specs with coding agents, automated tests, and human review gates.
-              </p>
-              <ul class="paper-highlights">
-                <li>End-to-end AI integration across requirements, design, build, QA &amp; ops</li>
-                <li>The C-G-C-T-V specification contract for deterministic agent execution</li>
-                <li>12-Week SDD cohort rollout blueprint for engineering organizations</li>
-              </ul>
+          <!-- White Paper 3 -->
+          <article class="article-card" id="program-intel" data-topic-item="program-intel">
+            <div class="article-meta">
+              <span class="article-tag">White Paper 03 &middot; AI-Native Program Leadership</span>
+              <span class="article-readtime">6 Min Executive Brief</span>
             </div>
-            <div class="doc-card-footer">
-              <span>Audience: VPs of Engineering, Architects, Tech Leads</span>
-              <a class="pub-link" href="https://satya-ai-guru.github.io/G5InfoTech/sdlc.html" target="_blank" rel="noopener noreferrer">Explore Advisory &nearr;</a>
+            <h2>Minimal-Process Program Intelligence: Replacing Status-Deck Theater with Live Engineering Signals</h2>
+            <p class="article-summary">
+              Traditional program management spends 60% of its energy chasing manual weekly status updates that arrive sanitized and two weeks late. AI-native TPM shifts execution from narrative collection to live, Git-backed operational intelligence.
+            </p>
+            <details class="article-reader">
+              <summary>Read Full White Paper</summary>
+              <div class="article-body">
+                <h3>1. The Cost of Narrative Status Theater</h3>
+                <p>
+                  Across large-scale engineering portfolios spanning dozens of interconnected platform and observability initiatives, manual slide-deck rollups hide systemic dependency bottlenecks until milestones slip. Engineers resent repetitive status meetings, and VPs receive green dashboards right up until a critical-path integration turns red.
+                </p>
+                <h3>2. Git-Backed Program Intelligence Architecture</h3>
+                <p>
+                  A minimal-process AI-native TPM operating model connects live signals directly from source systems—GitHub repositories, Jira epics, Confluence architecture decision records (ADRs), and observability telemetry—into structured, version-controlled program state. Automated synthesis surfaces cross-team dependency conflicts, stale blockers, and scope drift early, freeing program leaders to spend their time debating architectural trade-offs and unblocking executive decisions rather than formatting slides.
+                </p>
+                <h3>3. Framing 0&rarr;1 Ambiguity Across Four Executive Dimensions</h3>
+                <p>
+                  When leadership hands over an undefined, cross-organizational problem, premature process creation fails. Structure ambiguity cleanly across four lenses before proposing solutions: <strong>Data</strong> (what telemetry exists vs. blind spots), <strong>Talent</strong> (skill and bandwidth gaps), <strong>Process</strong> (escalation and remediation paths), and <strong>Accountability</strong> (single-threaded cross-team ownership). Sequence quick wins alongside foundational architecture investments so executives see momentum without accumulating tech debt.
+                </p>
+              </div>
+            </details>
+            <div class="article-footer">
+              <span>Live Operating System: <a href="https://satya-ai-guru.github.io/tpm-excellence-hub/" target="_blank" rel="noopener noreferrer"><em>TPM Excellence Hub</em> &nearr;</a></span>
+              <a href="index.html#capabilities">Execution Capabilities &rarr;</a>
             </div>
           </article>
 
-          <article class="paper-card" data-topic-item="ai-sdlc">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-04 &middot; AI-Powered SDLC &amp; Agents</span>
-                <span class="doc-status">Architecture Reference</span>
-              </div>
-              <h3>Production Agent Architectures: RAG, MCP &amp; Agent-to-Agent (A2A) Systems</h3>
-              <p>
-                Architectural reference for connecting frontier and open-weight LLMs safely to enterprise backends — covering permission-aware RAG, Model Context Protocol (MCP) tool servers, and multi-agent orchestration.
-              </p>
-              <ul class="paper-highlights">
-                <li>Decoupling business workflows from model lock-in via open MCP/A2A protocols</li>
-                <li>Permission-aware vector indexing, golden eval suites &amp; hallucination guards</li>
-                <li>Lessons from production RAG backend integration (Toyota Connected pilot)</li>
-              </ul>
+          <!-- White Paper 4 -->
+          <article class="article-card" id="adoption" data-topic-item="adoption">
+            <div class="article-meta">
+              <span class="article-tag">White Paper 04 &middot; Operating Models &amp; Change Management</span>
+              <span class="article-readtime">7 Min Executive Brief</span>
             </div>
-            <div class="doc-card-footer">
-              <span>Audience: Principal Architects, AI Platform Teams</span>
-              <a class="pub-link" href="https://satya-ai-guru.github.io/G5InfoTech/agents.html" target="_blank" rel="noopener noreferrer">Explore Agent Reference &nearr;</a>
+            <h2>The Three-Layer Enterprise AI Adoption Operating Model &amp; Change Leadership Blueprint</h2>
+            <p class="article-summary">
+              Enterprise AI transformations succeed when leadership funds all three layers in sequence—individual enablement, workflow redesign, and governed platform foundations—while actively guiding people through role evolution and ownership shifts.
+            </p>
+            <details class="article-reader">
+              <summary>Read Full White Paper</summary>
+              <div class="article-body">
+                <h3>1. Layer One: Individual Enablement &amp; Reusable Skills</h3>
+                <p>
+                  Equip engineers, analysts, and managers with approved enterprise workspaces, role-specific training, internal AI champions embedded in delivery teams, and shared prompt/skill libraries. Treat Layer One as necessary literacy—not the finish line.
+                </p>
+                <h3>2. Layer Two: Team Workflow Redesign &amp; Spec-Driven Delivery</h3>
+                <p>
+                  Real cycle-time compression begins when cross-functional pods redesign how work flows end to end: structured specification contracts before code generation, automated test and security review loops, and AI-assisted incident diagnostics. Here leaders must navigate the classic platform trade-off—centralized paved paths for compliance vs. federated team autonomy to avoid central bottlenecks.
+                </p>
+                <h3>3. Layer Three: Enterprise Agentic Foundations &amp; People Change</h3>
+                <p>
+                  At enterprise scale, shared context access (MCP/RAG), identity governance, evaluation pipelines, and FinOps guardrails turn isolated team wins into compounding institutional advantage. Equally decisive is human change leadership: addressing middle-manager skepticism transparently, rewarding teams for capability leverage rather than headcount size, and maintaining psychological safety while setting unambiguous outcome accountability.
+                </p>
+              </div>
+            </details>
+            <div class="article-footer">
+              <span>Executive Playbook: <a href="https://satya-ai-guru.github.io/ai-native-enterprise-playbook/" target="_blank" rel="noopener noreferrer"><em>The AI-Native Enterprise</em> &nearr;</a></span>
+              <a href="speaking.html#change">Related Change Keynote &rarr;</a>
             </div>
           </article>
-
-          <!-- Sub-Topic 03: Program Intelligence & SRE -->
-          <article class="paper-card" data-topic-item="program-sre">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-05 &middot; Program Intelligence &amp; SRE</span>
-                <span class="doc-status">Executive Framework</span>
-              </div>
-              <h3>AI-Enabled Program Intelligence: Reinventing Technical Program Management</h3>
-              <p>
-                Static slide decks hide delivery risk until it is too late. This paper details how modern TPMs connect structured engineering metadata, RAID logs, OKRs, and delivery signals with AI to create live executive decision intelligence.
-              </p>
-              <ul class="paper-highlights">
-                <li>End-to-end operating chain: Strategy &rarr; OKRs &rarr; Execution &rarr; KPIs &rarr; RAID &rarr; Outcomes</li>
-                <li>Automating risk surfacing, dependency mapping &amp; executive status synthesis</li>
-                <li>Curriculum framework behind the 12-Week Elite TPM Transition Program</li>
-              </ul>
-            </div>
-            <div class="doc-card-footer">
-              <span>Audience: TPM Leaders, PMO Directors, Engineering VPs</span>
-              <a class="pub-link" href="mailto:satya.gunampalli@gmail.com?subject=Request%20White%20Paper%20WP-05%20%E2%80%94%20AI%20Program%20Intelligence">Request White Paper &rarr;</a>
-            </div>
-          </article>
-
-          <article class="paper-card" data-topic-item="program-sre">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-06 &middot; Program Intelligence &amp; SRE</span>
-                <span class="doc-status">Operational Blueprint</span>
-              </div>
-              <h3>OpenTelemetry, Telemetry Data Lakes &amp; AIOps Self-Healing at Scale</h3>
-              <p>
-                Why enterprise reliability and observability are prerequisites for trustworthy AI — synthesizing lessons from modernizing SLI/SLOs across 180+ applications and unifying Dynatrace, Splunk, and ServiceNow with automated runbooks.
-              </p>
-              <ul class="paper-highlights">
-                <li>Migrating enterprise portfolios to OpenTelemetry with minimal app-team disruption</li>
-                <li>Signal-to-action AIOps pipelines and AKS/Kubernetes chaos engineering</li>
-                <li>Applying SRE SLI/SLO error budgets directly to production LLM/agent systems</li>
-              </ul>
-            </div>
-            <div class="doc-card-footer">
-              <span>Audience: SRE Leaders, CloudOps, Platform VPs</span>
-              <a class="pub-link" href="mailto:satya.gunampalli@gmail.com?subject=Request%20White%20Paper%20WP-06%20%E2%80%94%20OpenTelemetry%20%26%20AIOps">Request White Paper &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Sub-Topic 04: Governance, Ethics & Education -->
-          <article class="paper-card" data-topic-item="governance-education">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">MONOGRAPH (88 PAGES) &middot; Education Systems</span>
-                <span class="doc-status">Free Full PDF</span>
-              </div>
-              <h3>Educating for an AI-Driven Future: Cultivating Human Potential in the Age of AI</h3>
-              <p>
-                A 15-chapter monograph and 18-slide roadmap outlining how schools, universities, parents, and policymakers must rewire curriculum, pedagogy, assessment, and ethics for intelligence abundance by Vision 2030.
-              </p>
-              <ul class="paper-highlights">
-                <li>Aligned with UNESCO, AI4K12 &amp; Digital Promise AI literacy frameworks</li>
-                <li>Cognitive development, SEL/EQ growth &amp; moving beyond standardized tests</li>
-                <li>Complete appendices with classroom activities, portfolio guides &amp; glossary</li>
-              </ul>
-            </div>
-            <div class="doc-card-footer">
-              <span>Audience: Educators, Parents, Policymakers, Leaders</span>
-              <a class="pub-link" href="https://sunrise-foundation.org/book-on-ai-and-education" target="_blank" rel="noopener noreferrer">Download Free Monograph &nearr;</a>
-            </div>
-          </article>
-
-          <article class="paper-card" data-topic-item="governance-education">
-            <div>
-              <div class="doc-meta-row">
-                <span class="doc-code">WP-08 &middot; Governance &amp; Responsible AI</span>
-                <span class="doc-status doc-status--upcoming">In Expansion</span>
-              </div>
-              <h3>Tiered Responsible AI Governance: Guardrails That Accelerate Innovation</h3>
-              <p>
-                How InfoSec, Legal, Risk, and Engineering move from blanket AI bans to a 3-tier governance model — combining zero-retention access, human-in-the-loop checkpoints, bounded MCP scopes, and Truly Human change leadership.
-              </p>
-              <ul class="paper-highlights">
-                <li>Tier 1 (Internal Synthesis), Tier 2 (Workflow Augmentation), Tier 3 (Bounded Agents)</li>
-                <li>Production eval checklists for bias, drift, PII redaction &amp; kill-switches</li>
-                <li>GenAI Center of Excellence (CoE) charter &amp; RACI governance model</li>
-              </ul>
-            </div>
-            <div class="doc-card-footer">
-              <span>Audience: CISOs, Legal/Risk, CIOs, AI Ethics Leads</span>
-              <a class="pub-link" href="mailto:Satya@G5InfoTech.com?subject=Early%20Access%20Request%20%E2%80%94%20WP-08%20Responsible%20AI%20Governance">Request Early Brief &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research Collaboration Band -->
-    <section class="section section--paper">
-      <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px;">
-        <div style="max-width:660px;">
-          <span class="eyebrow">Living Research Library</span>
-          <h2 style="margin-bottom:10px;">Want to Co-Author or Commission an Executive Brief?</h2>
-          <p style="margin:0;">This library expands continuously with new field advisories from active enterprise transformations. Reach out to request a private walkthrough of any paper for your leadership team.</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a href="webinars.html" class="btn btn-secondary">Explore 4 Webinars</a>
-          <a href="index.html#connect" class="btn btn-primary">Connect with Satya</a>
         </div>
       </div>
     </section>
@@ -429,15 +233,15 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand">Satya Gunampalli</div>
-        <div class="footer-motto">&ldquo;Education is the foundation of transformation. AI is the catalyst.&rdquo;</div>
+        <div class="footer-motto">Enterprise AI Transformation, Reliable Platforms &amp; Organizational Change</div>
       </div>
       <div class="footer-links">
         <a href="index.html">Profile</a>
-        <a href="webinars.html">Webinars</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="books.html">Books</a>
         <a href="whitepapers.html">White Papers</a>
         <a href="blogs.html">Blogs</a>
         <a href="dossier.html">Executive Dossier</a>
-        <a href="https://github.com/satya-ai-guru/profile" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>

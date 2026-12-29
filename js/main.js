@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Satya Gunampalli — Executive Profile Interactive Behavior
-   Zero-dependency vanilla JS with full keyboard & ARIA accessibility
+   Satya Gunampalli — Executive Profile Platform Interactivity (v2)
+   Zero-dependency vanilla JS · Accessible Tabs, Filters & Contact Helpers
    ========================================================================== */
 
 (function () {
@@ -8,14 +8,14 @@
 
   document.documentElement.classList.add("js-ready");
 
-  /* 1. Sticky Header Scroll Shadow & Mobile Navigation Drawer */
+  /* 1. Sticky Header Scroll Shadow & Mobile Drawer */
   const header = document.getElementById("site-header");
   const navToggle = document.getElementById("nav-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
 
   if (header) {
     const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
+      header.classList.toggle("is-scrolled", window.scrollY > 10);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -41,255 +41,136 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1060 && mobileDrawer.classList.contains("is-open")) {
+      if (window.innerWidth > 1024 && mobileDrawer.classList.contains("is-open")) {
         closeMobileDrawer();
       }
     });
-  }
 
-  /* 1b. Accessible Desktop Dropdown Menus (Blogs, White Papers, Webinars) */
-  const dropdownItems = Array.from(document.querySelectorAll(".nav-item[data-dropdown]"));
-
-  function closeAllDropdowns(exceptItem) {
-    dropdownItems.forEach((item) => {
-      if (item !== exceptItem) {
-        item.classList.remove("is-open");
-        const trigger = item.querySelector(".nav-dropdown-trigger");
-        if (trigger) trigger.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  dropdownItems.forEach((item) => {
-    const trigger = item.querySelector(".nav-dropdown-trigger");
-    if (!trigger) return;
-
-    trigger.addEventListener("click", (event) => {
-      if (trigger.tagName === "BUTTON") {
-        event.preventDefault();
-        const willOpen = !item.classList.contains("is-open");
-        closeAllDropdowns(item);
-        item.classList.toggle("is-open", willOpen);
-        trigger.setAttribute("aria-expanded", String(willOpen));
-      }
-    });
-
-    item.addEventListener("mouseenter", () => {
-      if (window.innerWidth > 1060) {
-        closeAllDropdowns(item);
-        item.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-      }
-    });
-
-    item.addEventListener("mouseleave", () => {
-      if (window.innerWidth > 1060) {
-        item.classList.remove("is-open");
-        trigger.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".nav-item[data-dropdown]")) {
-      closeAllDropdowns(null);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeAllDropdowns(null);
-      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
         closeMobileDrawer();
-        if (navToggle) navToggle.focus();
+        navToggle.focus();
       }
-    }
-  });
-
-  /* 2. Active Navigation Spy (Home page anchor links) */
-  const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
-  const trackedSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  if (trackedSections.length && "IntersectionObserver" in window) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = "#" + entry.target.id;
-            navLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.getAttribute("href") === id);
-            });
-          }
-        });
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
-    );
-    trackedSections.forEach((sec) => spyObserver.observe(sec));
+    });
   }
 
-  /* 3. Interactive 5-Domain Capability Explorer (ARIA Tablist) */
+  /* 2. Accessible Capability Tablist (Keyboard + Click) */
   const capTabs = Array.from(document.querySelectorAll("[role='tab'][data-cap-tab]"));
   const capPanels = Array.from(document.querySelectorAll("[role='tabpanel'][data-cap-panel]"));
 
-  function activateCapabilityTab(tabToActivate, moveFocus) {
-    const targetKey = tabToActivate.getAttribute("data-cap-tab");
+  function activateCapTab(tabToActivate, moveFocus) {
+    const key = tabToActivate.getAttribute("data-cap-tab");
     capTabs.forEach((tab) => {
-      const isSelected = tab === tabToActivate;
-      tab.setAttribute("aria-selected", String(isSelected));
-      tab.tabIndex = isSelected ? 0 : -1;
+      const selected = tab === tabToActivate;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
     });
     capPanels.forEach((panel) => {
-      const matches = panel.getAttribute("data-cap-panel") === targetKey;
-      panel.hidden = !matches;
+      panel.hidden = panel.getAttribute("data-cap-panel") !== key;
     });
-    if (moveFocus) {
-      tabToActivate.focus();
-    }
+    if (moveFocus) tabToActivate.focus();
   }
 
   if (capTabs.length) {
     capTabs.forEach((tab, idx) => {
-      tab.addEventListener("click", () => activateCapabilityTab(tab, false));
+      tab.addEventListener("click", () => activateCapTab(tab, false));
       tab.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
-          activateCapabilityTab(capTabs[(idx + 1) % capTabs.length], true);
+          activateCapTab(capTabs[(idx + 1) % capTabs.length], true);
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
-          activateCapabilityTab(capTabs[(idx - 1 + capTabs.length) % capTabs.length], true);
+          activateCapTab(capTabs[(idx - 1 + capTabs.length) % capTabs.length], true);
         } else if (event.key === "Home") {
           event.preventDefault();
-          activateCapabilityTab(capTabs[0], true);
+          activateCapTab(capTabs[0], true);
         } else if (event.key === "End") {
           event.preventDefault();
-          activateCapabilityTab(capTabs[capTabs.length - 1], true);
+          activateCapTab(capTabs[capTabs.length - 1], true);
         }
       });
     });
   }
 
-  /* 4. Filterable Experience Timeline */
-  const expFilters = Array.from(document.querySelectorAll("[data-exp-filter]"));
-  const roleCards = Array.from(document.querySelectorAll("[data-exp-category]"));
+  /* 3. Topic Filtering (Speaking, White Papers, Blogs) with Hash Sync & Scroll */
+  const filterBtns = Array.from(document.querySelectorAll("[data-topic-filter]"));
+  const filterItems = Array.from(document.querySelectorAll("[data-topic-item]"));
 
-  if (expFilters.length && roleCards.length) {
-    expFilters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-exp-filter");
-        expFilters.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        roleCards.forEach((card) => {
-          const cats = (card.getAttribute("data-exp-category") || "").split(/\s+/);
-          card.hidden = filter !== "all" && !cats.includes(filter);
-        });
-      });
-    });
-  }
+  function applyFilter(key, shouldScroll) {
+    if (!filterBtns.length || !filterItems.length) return;
+    const valid = filterBtns.some((b) => b.getAttribute("data-topic-filter") === key) ? key : "all";
 
-  /* 5. Filterable Curated Quote Gallery */
-  const quoteFilters = Array.from(document.querySelectorAll("[data-quote-filter]"));
-  const quoteCards = Array.from(document.querySelectorAll("[data-quote-theme]"));
-
-  if (quoteFilters.length && quoteCards.length) {
-    quoteFilters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-quote-filter");
-        quoteFilters.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-        quoteCards.forEach((card) => {
-          const theme = card.getAttribute("data-quote-theme");
-          card.hidden = filter !== "all" && theme !== filter;
-        });
-      });
-    });
-  }
-
-  /* 5b. Universal Topic / Track Filtering (Webinars, White Papers, Blogs) + URL Hash Support */
-  const topicControls = Array.from(document.querySelectorAll("[data-topic-filter]"));
-  const topicItems = Array.from(document.querySelectorAll("[data-topic-item]"));
-
-  function applyTopicFilter(topicKey) {
-    if (!topicControls.length || !topicItems.length) return;
-    const validKey = topicControls.some((c) => c.getAttribute("data-topic-filter") === topicKey)
-      ? topicKey
-      : "all";
-
-    topicControls.forEach((ctrl) => {
-      const active = ctrl.getAttribute("data-topic-filter") === validKey;
-      ctrl.classList.toggle("is-active", active);
-      ctrl.setAttribute("aria-pressed", String(active));
+    filterBtns.forEach((btn) => {
+      const active = btn.getAttribute("data-topic-filter") === valid;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
-    topicItems.forEach((item) => {
+    filterItems.forEach((item) => {
       const cats = (item.getAttribute("data-topic-item") || "").split(/\s+/);
-      item.hidden = validKey !== "all" && !cats.includes(validKey);
+      item.hidden = valid !== "all" && !cats.includes(valid);
     });
+
+    if (shouldScroll) {
+      const container = document.getElementById("filter-results");
+      if (container) container.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
-  if (topicControls.length && topicItems.length) {
-    topicControls.forEach((ctrl) => {
-      ctrl.addEventListener("click", () => {
-        const key = ctrl.getAttribute("data-topic-filter");
-        applyTopicFilter(key);
-        if (key && key !== "all" && history.replaceState) {
-          history.replaceState(null, "", "#" + key);
-        } else if (history.replaceState) {
-          history.replaceState(null, "", window.location.pathname);
+  if (filterBtns.length && filterItems.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-topic-filter");
+        applyFilter(key, false);
+        if (history.replaceState) {
+          history.replaceState(null, "", key === "all" ? window.location.pathname : "#" + key);
         }
       });
     });
 
-    const syncHashFilter = () => {
+    const syncHash = () => {
       const hash = (window.location.hash || "").replace(/^#/, "");
-      if (hash && topicControls.some((c) => c.getAttribute("data-topic-filter") === hash)) {
-        applyTopicFilter(hash);
+      if (hash && filterBtns.some((b) => b.getAttribute("data-topic-filter") === hash)) {
+        applyFilter(hash, true);
       }
     };
-    syncHashFilter();
-    window.addEventListener("hashchange", syncHashFilter);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
   }
 
-  /* 6. Interactive Executive Engagement Selector */
+  /* 4. Discreet Executive Contact & Copy-to-Clipboard Selector */
   const intentData = {
-    leadership: {
-      label: "Executive & AI Transformation Leadership",
-      title: "VP / Head of AI Transformation · Principal AI TPM",
-      desc: "Exploring senior leadership roles focused on enterprise AI strategy, organizational rewiring, AI-powered SDLC, observability & telemetry transformation, and AI program governance at scale.",
-      email: "satya.gunampalli@gmail.com",
-      subject: "AI Transformation Leadership Opportunity — Satya Gunampalli",
-      body: "Hi Satya,\n\nI reviewed your executive profile and would love to discuss an AI Transformation / Technical Program Leadership opportunity with our organization.\n\nRole / Team:\nKey Priorities:\nBest times to connect:\n"
-    },
-    advisory: {
-      label: "Fractional Advisory via G5InfoTech",
-      title: "Fractional Chief AI Advisor (8–10 hrs/week)",
-      desc: "Partner with me through G5InfoTech for a 90-day AI org rewiring roadmap, CTO/CIO sounding board, RAG & MCP agent architecture review, or GenAI Center of Excellence setup.",
+    search: {
+      label: "Executive Search & C-Suite Leadership",
+      title: "VP / SVP AI Transformation · Enterprise AI Platforms · Principal Program Executive",
+      desc: "Discreet conversations with executive search partners, CIOs, CTOs, and boards regarding senior AI transformation, platform engineering, and enterprise reliability leadership mandates.",
       email: "Satya@G5InfoTech.com",
-      subject: "30-Min AI Transformation Discovery Call — G5InfoTech",
-      body: "Hi Satya,\n\nI'd like to schedule a 30-minute discovery briefing regarding fractional AI advisory / GenAI transformation for our organization.\n\nCompany & Industry:\nTop AI Goals for the next 90 days:\nPreferred dates/times (CST):\n"
-    },
-    mentorship: {
-      label: "Mentorship & Career Acceleration",
-      title: "TPM Transition · AI-Native Builder · Youth Mentorship",
-      desc: "Whether you are an engineer or architect transitioning into Elite TPM or Spec-Driven AI Development, or a student/educator seeking AI literacy mentorship, let's connect.",
-      email: "Satya@sunrise-foundation.org",
-      subject: "Mentorship & Learning Inquiry — Satya Gunampalli",
-      body: "Hi Satya,\n\nI'm reaching out regarding mentorship / joining your learning programs (TPM Transition, Spec-Driven AI Development, or Sunrise Foundation).\n\nMy current background:\nWhat I'm hoping to learn or build:\n"
+      subject: "Executive Leadership Inquiry — Satya Gunampalli",
+      body: "Hi Satya,\n\nI am reaching out regarding a senior AI Transformation / Platform Leadership opportunity.\n\nOrganization / Search Firm:\nMandate Scope:\nSuggested times for a confidential introduction:\n"
     },
     speaking: {
-      label: "Webinars, Speaking & Sunrise Foundation",
-      title: "Executive Briefings · 4 Signature Webinars · School Workshops",
-      desc: "Invite me to deliver any of the 4 signature webinars (45 min + 15 min Q&A) for your C-suite, engineering org, university, or school community—or collaborate on Sunrise Foundation's mission.",
-      email: "Satya@sunrise-foundation.org",
-      subject: "Webinar / Speaking / Sunrise Foundation Inquiry",
-      body: "Hi Satya,\n\nWe'd love to explore hosting one of your webinars or collaborating with Sunrise Foundation.\n\nAudience & Organization:\nWebinar / Topic of Interest:\nTarget timeframe:\n"
+      label: "Keynotes & Executive Roundtables",
+      title: "C-Suite Briefings, Board Sessions & Engineering Leadership Keynotes",
+      desc: "Invite Satya to address your executive leadership team, board, or engineering summit on agentic AI reliability, OpenTelemetry data foundations, engineering economics, and organizational change.",
+      email: "Satya@G5InfoTech.com",
+      subject: "Executive Speaking / Briefing Invitation — Satya Gunampalli",
+      body: "Hi Satya,\n\nWe would like to invite you to speak at our upcoming executive briefing or leadership event.\n\nEvent / Audience:\nTopic of Interest:\nTarget Dates & Location:\n"
+    },
+    board: {
+      label: "Board & Technical Peer Dialogue",
+      title: "Architecture Reviews, Peer Exchange & Research Collaboration",
+      desc: "Connect as a fellow CTO, CIO, Chief AI Officer, or engineering leader to exchange perspectives on agentic governance, observability modernization, and AI-native operating models.",
+      email: "Satya@G5InfoTech.com",
+      subject: "Executive Peer Dialogue — AI Transformation & Architecture",
+      body: "Hi Satya,\n\nI read your books and executive papers on enterprise agentic AI and observability, and would welcome a peer conversation.\n\nRole & Organization:\nTopics to discuss:\n"
+    },
+    media: {
+      label: "Publications, Books & Interviews",
+      title: "Executive Podcasts, Panels & Book Inquiries",
+      desc: "Reach out regarding interviews, panel discussions, or inquiries about Enterprise Agentic AI Architecture, The AI-Native Enterprise, Engineering Intelligence, or companion works.",
+      email: "Satya@G5InfoTech.com",
+      subject: "Book / Publication / Media Inquiry — Satya Gunampalli",
+      body: "Hi Satya,\n\nI am reaching out regarding your published books / an executive interview opportunity.\n\nPublication / Podcast:\nFocus Topic:\nProposed Timeline:\n"
     }
   };
 
@@ -298,29 +179,28 @@
   const previewTitle = document.getElementById("intent-preview-title");
   const previewDesc = document.getElementById("intent-preview-desc");
   const previewMailBtn = document.getElementById("intent-mail-btn");
-  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const copyBriefBtn = document.getElementById("copy-brief-btn");
   const copyFeedback = document.getElementById("copy-feedback");
 
-  let activeEmail = intentData.leadership.email;
+  let activeItem = intentData.search;
 
   function selectIntent(key) {
-    const item = intentData[key] || intentData.leadership;
-    activeEmail = item.email;
+    activeItem = intentData[key] || intentData.search;
     intentButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-intent") === key));
     });
-    if (previewLabel) previewLabel.textContent = item.label;
-    if (previewTitle) previewTitle.textContent = item.title;
-    if (previewDesc) previewDesc.textContent = item.desc;
+    if (previewLabel) previewLabel.textContent = activeItem.label;
+    if (previewTitle) previewTitle.textContent = activeItem.title;
+    if (previewDesc) previewDesc.textContent = activeItem.desc;
     if (previewMailBtn) {
       previewMailBtn.href =
         "mailto:" +
-        encodeURIComponent(item.email) +
+        encodeURIComponent(activeItem.email) +
         "?subject=" +
-        encodeURIComponent(item.subject) +
+        encodeURIComponent(activeItem.subject) +
         "&body=" +
-        encodeURIComponent(item.body);
-      previewMailBtn.textContent = "Email " + item.email;
+        encodeURIComponent(activeItem.body);
+      previewMailBtn.textContent = "Email " + activeItem.email;
     }
     if (copyFeedback) copyFeedback.textContent = "";
   }
@@ -329,24 +209,25 @@
     intentButtons.forEach((btn) => {
       btn.addEventListener("click", () => selectIntent(btn.getAttribute("data-intent")));
     });
-    selectIntent("leadership");
+    selectIntent("search");
   }
 
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
+  if (copyBriefBtn) {
+    copyBriefBtn.addEventListener("click", async () => {
+      const text = `To: ${activeItem.email}\nSubject: ${activeItem.subject}\n\n${activeItem.body}`;
       try {
-        await navigator.clipboard.writeText(activeEmail);
-        if (copyFeedback) copyFeedback.textContent = "Copied " + activeEmail + " to clipboard.";
+        await navigator.clipboard.writeText(text);
+        if (copyFeedback) copyFeedback.textContent = "Copied email & message template to clipboard (ready for webmail).";
       } catch (_err) {
-        if (copyFeedback) copyFeedback.textContent = "Email: " + activeEmail;
+        if (copyFeedback) copyFeedback.textContent = "Direct Email: " + activeItem.email;
       }
     });
   }
 
-  /* 7. Progressive Scroll Reveal */
+  /* 5. Progressive Scroll Reveal */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
   if (revealEls.length && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -357,7 +238,7 @@
       },
       { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
-    revealEls.forEach((el) => revealObserver.observe(el));
+    revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
