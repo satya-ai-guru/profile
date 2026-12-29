@@ -239,7 +239,7 @@ p:last-child {
   position: sticky;
   top: 0;
   z-index: 200;
-  background: rgba(250, 248, 244, 0.94);
+  background: rgba(250, 248, 244, 0.98);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
@@ -1782,6 +1782,7 @@ p:last-child {
 .dossier-nav-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -1811,15 +1812,28 @@ p:last-child {
   min-width: 0;
 }
 
+@media (max-width: 720px) {
+  .dossier-nav-inner {
+    flex-wrap: wrap;
+    padding-block: 12px;
+    gap: 10px;
+  }
+  .dossier-nav-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-shrink: 1;
+  }
+  .dossier-nav-actions .btn-sm {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
+}
+
 @media (max-width: 640px) {
   .dossier-header {
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 14px;
-  }
-  .dossier-nav-actions .btn-sm {
-    padding: 8px 10px;
-    font-size: 0.78rem;
   }
 }
 

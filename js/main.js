@@ -227,18 +227,31 @@
   /* 5. Progressive Scroll Reveal */
   const revealEls = Array.from(document.querySelectorAll(".reveal"));
   if (revealEls.length && "IntersectionObserver" in window) {
+    const revealVisibleOrAbove = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 40) {
+          el.classList.add("is-visible");
+        }
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+      { threshold: 0.02, rootMargin: "0px 0px 40px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
+    revealVisibleOrAbove();
+    window.addEventListener("scroll", revealVisibleOrAbove, { passive: true });
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
