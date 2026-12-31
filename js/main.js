@@ -194,18 +194,24 @@
   const discussFeedback = document.getElementById("exec-discuss-feedback");
   if (copyDiscussBtn) {
     copyDiscussBtn.addEventListener("click", async () => {
+      const subject =
+        copyDiscussBtn.getAttribute("data-copy-subject") ||
+        "C-Suite Discussion — The DNA of the Next-Generation Firm";
+      const articleTitle =
+        copyDiscussBtn.getAttribute("data-copy-title") ||
+        "The DNA of the Next-Generation Firm: Building Organizations That Compound Intelligence";
       const msg =
         "To: Satya@G5InfoTech.com\n" +
-        "Subject: C-Suite Discussion — The DNA of the Next-Generation Firm\n\n" +
+        `Subject: ${subject}\n\n` +
         "Hi Satya,\n\n" +
-        "I read your article \"The DNA of the Next-Generation Firm: Building Organizations That Compound Intelligence\" and would like to connect to explore how these ideas apply to our executive leadership team.\n\n" +
+        `I read your article "${articleTitle}" and would like to connect to explore how these ideas apply to our team and organization.\n\n` +
         "Organization & Role:\n" +
-        "Key Transformation Topics to Explore:\n" +
+        "Topics to Explore:\n" +
         "Suggested Times for a Conversation:\n";
       try {
         await navigator.clipboard.writeText(msg);
         if (discussFeedback) {
-          discussFeedback.textContent = "Copied executive intro note & email address (Satya@G5InfoTech.com) to clipboard.";
+          discussFeedback.textContent = "Copied intro note & email address (Satya@G5InfoTech.com) to clipboard.";
         }
       } catch (_err) {
         if (discussFeedback) {

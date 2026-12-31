@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-labelledby="ac1-title ac1-desc">
+  <title id="ac1-title">The AI Champion Continuous Improvement Flywheel</title>
+  <desc id="ac1-desc">Seven-step personal learning loop: Explore, Learn, Build, Evaluate, Share, Improve, and Repeat, powering a 4-stage progression from AI User to AI Builder, Workflow Innovator, and Transformation Leader.</desc>
+  <defs>
+    <filter id="sh1" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0B1622" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1F6E6E"/>
+    </marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#C2691A"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="430" rx="14" fill="#FAF8F4"/>
+  <rect x="1" y="1" width="918" height="428" rx="13" fill="none" stroke="#E5DFD3" stroke-width="1.5"/>
+
+  <text x="460" y="38" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#B45309">THE DAILY BUILDER LOOP</text>
+  <text x="460" y="64" text-anchor="middle" font-family="'Newsreader', Georgia, serif" font-size="22" font-weight="600" fill="#0E1B2A">Your Continuous Improvement Flywheel</text>
+
+  <!-- 6 nodes across top/bottom loop -->
+  <!-- Row 1: Explore -> Learn -> Build -->
+  <g filter="url(#sh1)">
+    <rect x="52" y="92" width="214" height="72" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+    <rect x="52" y="92" width="214" height="4" rx="2" fill="#1F6E6E"/>
+  </g>
+  <text x="159" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#1F6E6E">01 · EXPLORE</text>
+  <text x="159" y="137" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0E1B2A">Spot Friction</text>
+  <text x="159" y="154" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#52606D">Find a repetitive daily task</text>
+
+  <line x1="266" y1="128" x2="344" y2="128" stroke="#1F6E6E" stroke-width="2.2" marker-end="url(#arT)"/>
+
+  <g filter="url(#sh1)">
+    <rect x="353" y="92" width="214" height="72" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+    <rect x="353" y="92" width="214" height="4" rx="2" fill="#1F6E6E"/>
+  </g>
+  <text x="460" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#1F6E6E">02 · LEARN</text>
+  <text x="460" y="137" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0E1B2A">Frame Intent</text>
+  <text x="460" y="154" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#52606D">Try one tool &amp; clear context</text>
+
+  <line x1="567" y1="128" x2="645" y2="128" stroke="#1F6E6E" stroke-width="2.2" marker-end="url(#arT)"/>
+
+  <g filter="url(#sh1)">
+    <rect x="654" y="92" width="214" height="72" rx="10" fill="#0D1D2E"/>
+    <rect x="654" y="92" width="214" height="4" rx="2" fill="#C2691A"/>
+  </g>
+  <text x="761" y="116" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#E39B4B">03 · BUILD</text>
+  <text x="761" y="137" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FAF8F4">Ship a Prototype</text>
+  <text x="761" y="154" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#C4D4E3">Create something real &amp; usable</text>
+
+  <!-- Right vertical connector down -->
+  <path d="M 761 164 L 761 200" fill="none" stroke="#C2691A" stroke-width="2.2" marker-end="url(#arA)"/>
+
+  <!-- Row 2: Improve <- Share <- Evaluate -->
+  <g filter="url(#sh1)">
+    <rect x="654" y="210" width="214" height="72" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+    <rect x="654" y="278" width="214" height="4" rx="2" fill="#C2691A"/>
+  </g>
+  <text x="761" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#B45309">04 · EVALUATE</text>
+  <text x="761" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0E1B2A">Check Quality</text>
+  <text x="761" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#52606D">Verify accuracy &amp; time saved</text>
+
+  <line x1="654" y1="246" x2="576" y2="246" stroke="#C2691A" stroke-width="2.2" marker-end="url(#arA)"/>
+
+  <g filter="url(#sh1)">
+    <rect x="353" y="210" width="214" height="72" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+    <rect x="353" y="278" width="214" height="4" rx="2" fill="#C2691A"/>
+  </g>
+  <text x="460" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#B45309">05 · SHARE</text>
+  <text x="460" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0E1B2A">Multiply Others</text>
+  <text x="460" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#52606D">Demo &amp; share templates with peers</text>
+
+  <line x1="353" y1="246" x2="275" y2="246" stroke="#C2691A" stroke-width="2.2" marker-end="url(#arA)"/>
+
+  <g filter="url(#sh1)">
+    <rect x="52" y="210" width="214" height="72" rx="10" fill="#FFFFFF" stroke="#D5CEC0" stroke-width="1.2"/>
+    <rect x="52" y="278" width="214" height="4" rx="2" fill="#C2691A"/>
+  </g>
+  <text x="159" y="234" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.1" fill="#B45309">06 · IMPROVE &amp; REPEAT</text>
+  <text x="159" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0E1B2A">Compound Skills</text>
+  <text x="159" y="272" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" fill="#52606D">Level up to harder problems</text>
+
+  <!-- Left vertical connector up -->
+  <path d="M 159 210 L 159 174" fill="none" stroke="#1F6E6E" stroke-width="2.2" marker-end="url(#arT)"/>
+
+  <!-- Bottom 4-Stage Career Growth Strip -->
+  <rect x="52" y="316" width="816" height="84" rx="10" fill="#0E1D2D"/>
+  <text x="460" y="340" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1.5" fill="#7AD3D3">HOW YOUR CAPABILITY COMPOUNDS OVER TIME</text>
+
+  <rect x="74" y="352" width="168" height="34" rx="6" fill="#1A3248" stroke="#3B5D7A" stroke-width="1"/>
+  <text x="158" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#E6EEF5">1. AI User</text>
+
+  <text x="260" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#E39B4B">&#8594;</text>
+
+  <rect x="278" y="352" width="168" height="34" rx="6" fill="#1D4454" stroke="#4D8A9E" stroke-width="1"/>
+  <text x="362" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">2. AI Builder</text>
+
+  <text x="464" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#E39B4B">&#8594;</text>
+
+  <rect x="482" y="352" width="174" height="34" rx="6" fill="#1F6E6E" stroke="#6AC4C4" stroke-width="1"/>
+  <text x="569" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3. Workflow Innovator</text>
+
+  <text x="674" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#E39B4B">&#8594;</text>
+
+  <rect x="692" y="352" width="158" height="34" rx="6" fill="#C2691A"/>
+  <text x="771" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">4. AI Leader</text>
+</svg>
